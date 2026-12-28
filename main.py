@@ -16,7 +16,7 @@ def write_entry(line: str) -> Path:
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
         candidates.append(Path(env_dir) / "entry.txt")
-    candidates += [Path("/output/entry.txt"), Path("output/entry.txt")]
+    candidates += [Path("/output/entry.txt"), Path("output") / "entry.txt"]
     for target in candidates:
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
